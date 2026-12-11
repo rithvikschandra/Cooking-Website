@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gather &amp; Graze</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header class="site-header"><a class="brand" th:href="@{/}">Gather <span>&amp;</span> Graze</a><nav><a th:href="@{/}">Recipes</a><a class="nav-button" th:href="@{/recipes/new}">＋ Add a recipe</a></nav></header>
+<main>
+<section class="hero"><p class="eyebrow">GOOD FOOD, SHARED OFTEN</p><h1>Find your next<br><em>favourite</em> recipe.</h1><p class="hero-copy">A little inspiration for whatever is cooking in your kitchen.</p>
+<form class="search" method="get" th:action="@{/}"><input type="search" name="q" placeholder="Search recipes or categories..." th:value="${q}"><button>Search</button></form></section>
+<section class="recipe-section"><div class="section-heading"><div><p class="eyebrow">FROM OUR KITCHEN</p><h2>Recipe collection</h2></div><a class="text-link" th:href="@{/recipes/new}">Share yours →</a></div>
+<div class="empty-state" th:if="${#lists.isEmpty(recipes)}"><h3>No recipes yet</h3><p>Be the first to add something delicious.</p><a class="button" th:href="@{/recipes/new}">Add the first recipe</a></div>
+<div class="recipe-grid" th:unless="${#lists.isEmpty(recipes)}"><article class="recipe-card" th:each="recipe : ${recipes}"><div class="card-art"><span>✳</span></div><div class="card-content"><p class="category" th:text="${recipe.category} ?: 'HOMEMADE'">CATEGORY</p><h3 th:text="${recipe.title}">Recipe title</h3><p class="description" th:text="${recipe.description}">Description</p><div class="card-footer"><span>◷ <span th:text="${recipe.cookingTime}">20</span> min</span><a th:href="@{/recipes/{id}(id=${recipe.id})}">View recipe →</a></div></div></article></div>
+</section></main><footer>Gather &amp; Graze <span>Made for people who love good food.</span></footer>
+</body></html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recipe form | Gather &amp; Graze</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header class="site-header"><a class="brand" th:href="@{/}">Gather <span>&amp;</span> Graze</a><nav><a th:href="@{/}">All recipes</a></nav></header>
+<main class="form-wrap"><a class="back-link" th:href="@{/}">← Back to recipes</a><p class="eyebrow">A RECIPE WORTH SHARING</p><h1 th:text="${pageTitle}">Share a recipe</h1>
+<form class="recipe-form" th:action="${recipe.id == null} ? @{/recipes} : @{/recipes/{id}(id=${recipe.id})}" th:object="${recipe}" method="post">
+<label>Recipe name<input th:field="*{title}" placeholder="e.g. Creamy tomato pasta"><small class="error" th:errors="*{title}"></small></label>
+<label>Short description<input th:field="*{description}" placeholder="What makes this dish special?"><small class="error" th:errors="*{description}"></small></label>
+<div class="form-row"><label>Category<input th:field="*{category}" placeholder="e.g. Vegetarian"></label><label>Cooking time (minutes)<input type="number" min="1" th:field="*{cookingTime}" placeholder="30"><small class="error" th:errors="*{cookingTime}"></small></label></div>
+<label>Ingredients <span class="hint">Put each ingredient on a new line</span><textarea rows="6" th:field="*{ingredients}" placeholder="2 tbsp olive oil&#10;1 onion, diced"></textarea><small class="error" th:errors="*{ingredients}"></small></label>
+<label>Method <span class="hint">Write the steps in order</span><textarea rows="8" th:field="*{instructions}" placeholder="1. Prepare the ingredients..."></textarea><small class="error" th:errors="*{instructions}"></small></label>
+<button class="button" type="submit">Save recipe →</button></form></main><footer>Gather &amp; Graze <span>Made for people who love good food.</span></footer></body></html>
